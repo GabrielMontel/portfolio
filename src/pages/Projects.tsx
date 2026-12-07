@@ -25,7 +25,7 @@ export default function Projects() {
       tech: "PHP / MVC / MySQL", 
       badge: "Stage entreprise",
       desc: "Refonte intégrale de la plateforme d'entreprise : architecture MVC en PHP natif, catalogue dynamique, gestion des stocks et optimisation SEO.",
-      img: "/hav-1.png"
+      img: "/hav-1.webp"
     },
     { 
       slug: "site-dune-2",
@@ -34,7 +34,7 @@ export default function Projects() {
       tech: "JS Vanilla / Leaflet / AJAX", 
       badge: "Projet universitaire",
       desc: "Plateforme promotionnelle immersive avec cartographie interactive Leaflet (séances & cinémas), intégration vidéo plein écran et carrousels sur-mesure.",
-      img: "/site-dune.png"
+      img: "/site-dune.webp"
     },
     { 
       slug: "site-cineclub", 
@@ -43,39 +43,16 @@ export default function Projects() {
       tech: "React / Material-UI / SPA", 
       badge: "Projet tuteuré",
       desc: "Application web communautaire pour les étudiants : système de vote interactif en temps réel, réservation en ligne des séances et back-office d'administration.",
-      img: "/cine-club-1.png" 
+      img: "/cine-club-1.webp" 
     },
   ];
 
-  const graphicProjects: ProjectItem[] = [
-    { 
-      slug: "poster", 
-      num: "01", 
-      title: "Poster graphique", 
-      tech: "Photoshop", 
-      badge: "Direction artistique",
-      desc: "Création d'affiches graphiques haute définition destinées à la communication digitale et aux réseaux sociaux sportifs.",
-      img: "/affiche_1.png"
-    },
-    { 
-      slug: "motion-vfx", 
-      num: "02", 
-      title: "prochainement...", 
-      tech: "....", 
-      desc: "Production d'effets visuels et de compositions vidéo.",
-      img: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=600"
-    },
-    { 
-      slug: "luxury-ui", 
-      num: "03", 
-      title: "prochainement...", 
-      tech: "....", 
-      desc: "Conception d'interfaces graphiques haute fidélité.",
-      img: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=600"
-    },
-  ];
+  // Affiches réalisées sous Photoshop (toutes visibles sur la page détail "poster")
+  const posters = [1, 2, 3, 4, 5, 6].map((n) => ({
+    num: String(n).padStart(2, "0"),
+    img: `/affiche_${n}.webp`,
+  }));
 
-  const currentProjects = activeTab === "web" ? webProjects : graphicProjects;
 
   return (
     <div className="md:col-span-12 md:row-span-4 flex flex-col gap-6 h-full overflow-hidden">
@@ -101,9 +78,42 @@ export default function Projects() {
       </div>
 
       {/* GRILLE DE PROJETS DYNAMIQUE (TEXTE HAUT, IMAGE DESSOUS) */}
+      {activeTab === "design" ? (
+        <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4 flex-1 content-start overflow-y-auto pr-2 custom-scrollbar pb-4">
+          {posters.map((poster, i) => (
+            <motion.div
+              key={poster.num}
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, delay: i * 0.06, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <Link
+                to="/projets/poster"
+                className="panel-border group block overflow-hidden bg-white/70 hover:border-black/20"
+              >
+                <div className="aspect-[9/16] overflow-hidden bg-neutral-900">
+                  <img
+                    src={poster.img}
+                    alt={`Affiche graphique ${poster.num}`}
+                    loading="lazy"
+                    decoding="async"
+                    className={`w-full h-full ${poster.num === "04" ? "object-contain" : "object-cover"} group-hover:scale-[1.03] transition-transform duration-500 ease-out`}
+                  />
+                </div>
+                <div className="flex items-center justify-between p-4">
+                  <span className="text-[9px] font-bold text-neutral-400 tracking-widest">// ART.DIR // {poster.num}</span>
+                  <span className="flex items-center gap-1 text-[9px] font-mono font-bold uppercase tracking-wider text-neutral-700">
+                    Photoshop <ArrowUpRight size={12} />
+                  </span>
+                </div>
+              </Link>
+            </motion.div>
+          ))}
+        </div>
+      ) : (
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 flex-1 overflow-y-auto pr-2 custom-scrollbar pb-4">
         <AnimatePresence mode="wait">
-          {currentProjects.map((project, i) => (
+          {webProjects.map((project, i) => (
             <motion.div
               key={`${activeTab}-${i}`}
               initial={{ opacity: 0, y: 15 }}
@@ -147,10 +157,8 @@ export default function Projects() {
                     src={project.img} 
                     alt={project.title}
                     className="w-full h-full object-cover grayscale-[35%] group-hover:grayscale-0 group-hover:scale-[1.03] transition-all duration-500 ease-out"
-                    onError={(e) => {
-                      // Si l'image n'est pas trouvée, met un fond neutre stylisé
-                      e.currentTarget.src = "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=600";
-                    }}
+                    loading="lazy"
+                    decoding="async"
                   />
                   <div className="absolute bottom-2 right-2 text-[8px] font-mono text-neutral-400 tracking-widest uppercase">
                     preview_sys
@@ -176,6 +184,7 @@ export default function Projects() {
           ))}
         </AnimatePresence>
       </div>
+      )}
     </div>
   );
 }

@@ -16,14 +16,20 @@ export default function Space() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-4">
           {/* Grosse colonne de texte principal */}
-          <div className="md:col-span-2 space-y-4 text-sm text-neutral-600 uppercase tracking-wide leading-relaxed font-medium">
+          <div className="md:col-span-2 space-y-4 text-sm md:text-base text-neutral-600 leading-relaxed">
             <p>
-Actuellement en deuxième année de BUT MMI (Métiers du Multimédia et de l'Internet), j'ai centré mon profil sur l'ingénierie front-end et la conception d'interfaces. Poussé par un fort tempérament créatif, je ne me contente pas de simplement reproduire des maquettes : j'imagine et je déploie des expériences web immersives, fluides et esthétiquement rigoureuses.
-
-Mon approche est dictée par l'alliance parfaite entre performance brute et esthétique minimaliste. Passionné par les architectures modernes comme React et Vite, je mets un point d'honneur à ce que l'élégance visuelle d'un site se reflète aussi sous le capot. J'aime structurer des interfaces techniques au pixel près, tout en maintenant un code propre, modulaire et optimisé pour le rendu.
+              Je suis en deuxième année de BUT MMI à l'IUT de Dijon. Je me suis spécialisé dans le
+              développement front-end et la conception d'interfaces : j'aime partir d'une maquette et en
+              faire un site rapide, propre et agréable à utiliser.
             </p>
             <p>
-Au-delà de mes compétences techniques, je suis animé par une curiosité insatiable pour les nouvelles technologies et les tendances du design. Je suis constamment à la recherche de nouvelles façons de repousser les limites du web, que ce soit à travers des animations complexes en CSS ou des intégrations avancées avec des bibliothèques JavaScript. Mon objectif est clair : créer des expériences digitales qui ne sont pas seulement fonctionnelles, mais qui captivent et inspirent les utilisateurs.
+              Pendant mon stage chez H-A-Valeur, j'ai refait de A à Z le site vitrine de l'entreprise en PHP
+              (architecture MVC, base MySQL, SEO). En projet tuteuré, j'ai développé avec React
+              l'application du Ciné-Club du département MMI, avec vote des films et réservation des séances.
+            </p>
+            <p>
+              En ce moment, j'approfondis React et Three.js. Je cherche un stage de 8 semaines à partir de
+              janvier 2027.
             </p>
           </div>
 
@@ -32,7 +38,7 @@ Au-delà de mes compétences techniques, je suis animé par une curiosité insat
             <div>
               <div className="flex items-center gap-2 text-neutral-500 mb-1">
                 <Code size={12} />
-                <span className="text-[10px] uppercase tracking-widest font-bold">Language de preference</span>
+                <span className="text-[10px] uppercase tracking-widest font-bold">Langages préférés</span>
               </div>
               <p className="text-xs font-mono text-neutral-900 font-semibold">HTML, CSS, Tailwind CSS, React.js</p>
             </div>
@@ -48,7 +54,7 @@ Au-delà de mes compétences techniques, je suis animé par une curiosité insat
                 <Target size={12} />
                 <span className="text-[10px] uppercase tracking-widest font-bold">Focus Actuel</span>
               </div>
-              <p className="text-xs font-mono text-neutral-900 font-semibold">React.js / three.js</p>
+              <p className="text-xs font-mono text-neutral-900 font-semibold">React.js / Three.js</p>
             </div>
           </div>
         </div>

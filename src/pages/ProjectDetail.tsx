@@ -29,7 +29,7 @@ const ALL_PROJECTS_DATA: Record<string, {
       "Formulaire de demande de devis personnalisé avec validation sécurisée (PDO / requêtes préparées).",
       "Optimisation SEO complète (balisage Schema.org, Open Graph, Core Web Vitals)."
     ],
-    images: ["/hav-1.png", "/hav-2.png", "/hav-3.png"],
+    images: ["/hav-1.webp", "/hav-2.webp", "/hav-3.webp"],
     skillsUsed: ["PHP (POO & MVC)", "MySQL / PDO", "HTML5 sémantique", "CSS3 / Grid & Flexbox", "Audit & Optimisation SEO", "Sécurisation formulaires"],
     skillsAcquired: [
       "Conception et déploiement d'une architecture MVC complète de A à Z",
@@ -53,7 +53,7 @@ const ALL_PROJECTS_DATA: Record<string, {
       "Chargement asynchrone des fiches casting et médias via Fetch API / AJAX.",
       "Système d'onglets dynamiques et micro-animations fluides cadencées en CSS3."
     ],
-    images: ["/site-dune.png", "/site-dune-2.png"],
+    images: ["/site-dune.webp", "/site-dune-2.webp"],
     skillsUsed: ["JavaScript ES6+ (Vanilla)", "CSS Grid & Flexbox avancé", "Leaflet.js & Géolocalisation", "Requêtes Fetch / AJAX", "Intégration Vidéo & Audio", "Responsive Web Design"],
     skillsAcquired: [
       "Maîtrise approfondie de la manipulation dynamique du DOM sans framework",
@@ -77,7 +77,7 @@ const ALL_PROJECTS_DATA: Record<string, {
       "Tableau de bord d'administration pour la planification des séances et la modération.",
       "Design System Material-UI (MUI) accessible et 100% optimisé pour smartphone."
     ],
-    images: ["/accueil.png", "/film.png", "/vote.png", "/commentaires.png"],
+    images: ["/accueil.webp", "/film.webp", "/vote.webp", "/commentaires.webp"],
     skillsUsed: ["React.js (Composants & Hooks)", "Material-UI (MUI)", "JavaScript ES6+", "State Management & Props", "Architecture SPA", "Ergonomie Mobile-First"],
     skillsAcquired: [
       "Conception et structuration d'une application React modulaire et scalable",
@@ -90,37 +90,15 @@ const ALL_PROJECTS_DATA: Record<string, {
 
   // --- ONGLETS DESIGN GRAPHIQUE ---
   "poster": {
-    title: "Poster graphique",
+    title: "Affiches graphiques",
     tech: "Photoshop",
-    context: "Création Graphique / Sport",
+    context: "Création graphique",
     role: "Designer Graphique",
-    details: "Conception d'une affiche type poster destiné à des joueurs de football professionnel. Travail approfondi sur le traitement de l'image, le découpage des calques, la colorimétrie dynamique (grading), et l'intégration d'effets de lumière texturés.",
-    images: ["/affiche_1.png", "/affiche_2.jpg", "/affiche_3.png", "/affiche_5.jpg", "/affiche_6.jpg"],
+    details: "Série d'affiches réalisées sous Photoshop : football, automobile, publicité sportive et pochette musicale. Travail approfondi sur le traitement de l'image, le découpage des calques, la colorimétrie dynamique (grading), et l'intégration d'effets de lumière texturés.",
+    images: ["/affiche_1.webp", "/affiche_2.webp", "/affiche_3.webp", "/affiche_4.webp", "/affiche_5.webp", "/affiche_6.webp"],
     skillsUsed: ["Photoshop", "Retouche photo", "Colorimétrie", "Composition"],
     skillsAcquired: ["Branding visuel", "Maîtrise des calques", "Effets premium"],
-    outcome: "Affiche graphique prête à l'impression et à la communication digitale sur les reseaux sociaux."
-  },
-  "motion-vfx": {
-    title: "KINETIC Motion Poster",
-    tech: "After Effects",
-    context: "Animation & Contenu Digital",
-    role: "Motion Designer",
-    details: "Animation cinétique de logotypes d'entreprises et intégration d'effets visuels (VFX). Gestion des courbes d'accélération pour un rendu ultra-fluide et incrustation de textures 3D pour des déclinaisons de formats de communication vidéo.",
-    images: ["/project-images/motion-vfx-1.jpg"],
-    skillsUsed: ["After Effects", "Motion design", "VFX", "Storyboarding"],
-    skillsAcquired: ["Timing animé", "Transitions dynamiques", "Effets vidéo"],
-    outcome: "Séquence motion prête pour diffusion digitale, avec un style visuel fort et dynamique."
-  },
-  "luxury-ui": {
-    title: "Luxury Real Estate UI",
-    tech: "Figma / Component System",
-    context: "Projet d'interface UX/UI",
-    role: "UI/UX Product Designer",
-    details: "Création d'un Design System complet sur Figma (variantes de boutons, auto-layouts complexes, design tokens). Maquettage haute fidélité axé sur un parcours utilisateur épuré, pensé pour une clientèle exigeante du secteur immobilier de luxe.",
-    images: ["/project-images/luxury-ui-1.jpg", "/project-images/luxury-ui-2.jpg"],
-    skillsUsed: ["Figma", "Design System", "UX research", "Prototypage"],
-    skillsAcquired: ["Maquettage haute fidélité", "Organisation de composants", "Expérience utilisateur premium"],
-    outcome: "Prototype UI cohérent et modulable, prêt à être transmis à un développeur front-end."
+    outcome: "Affiches prêtes à l'impression et à la communication digitale sur les réseaux sociaux."
   }
 };
 
@@ -203,6 +181,8 @@ export default function ProjectDetail() {
                   <img
                     src={imageSrc}
                     alt={`${project.title} visuel`}
+                    loading="lazy"
+                    decoding="async"
                     className="h-48 w-full object-cover transition duration-300 hover:scale-105"
                   />
                 </div>

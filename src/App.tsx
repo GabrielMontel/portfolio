@@ -27,10 +27,12 @@ function Home() {
           loop 
           muted 
           playsInline 
+          preload="metadata"
+          poster="/earth-poster.webp"
+          aria-hidden="true"
           className="absolute inset-0 w-full h-full object-cover grayscale brightness-[0.8] opacity-35 group-hover:opacity-50 group-hover:scale-105 transition-all duration-[3s]"
         >
-          <source src="/earth.mp4" type="video/mp4" />
-          <img src="https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?q=80&w=2070" alt="Espace" />
+          <source src="/earth-light.mp4" type="video/mp4" />
         </video>
 
         {/* GRADIENT PLUS DISCRET POUR LAISSER APPARAÎTRE LA TERRE */}
@@ -73,7 +75,7 @@ function Home() {
           >
             <span className="tech-label text-neutral-400">Description</span>
             <p className="text-xs md:text-sm mt-3 text-neutral-600 leading-relaxed uppercase tracking-wider font-medium">
-              Etudiant en deuxieme année BUT Métiers du Multimedia et de l'Internet 
+              Étudiant en deuxième année de BUT Métiers du Multimédia et de l'Internet
             </p>
           </motion.div>
           <div className="h-px bg-black/10 w-full" />
@@ -82,10 +84,10 @@ function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.36, ease: [0.16, 1, 0.3, 1] }}
           >
-            <span className="tech-label text-neutral-400">Competences Principales</span>
+            <span className="tech-label text-neutral-400">Compétences principales</span>
             <ul className="text-[9px] md:text-[10px] mt-4 space-y-2 uppercase font-bold tracking-widest text-neutral-600">
-              <li>- Developpement web</li>
-              <li>- Design Graphique</li>
+              <li>- Développement web</li>
+              <li>- Design graphique</li>
               <li>- Communication sur les réseaux sociaux</li>
             </ul>
           </motion.div>
@@ -128,16 +130,16 @@ export default function App() {
           </Link>
           
           <div className="flex flex-wrap justify-center items-center gap-4 md:gap-10">
-            <nav className="flex gap-4 md:gap-8 tech-label text-xs md:text-sm text-neutral-500">
-              <Link to="/projets" className="hover:text-neutral-950 transition">Projects</Link>
-              <Link to="/competences" className="hover:text-neutral-950 transition">Skills</Link>
-              <Link to="/space" className="hover:text-neutral-950 transition">About</Link>
-              <Link to="/contact" className="hover:text-neutral-950 transition">Contact</Link>
+            <nav className="flex flex-wrap justify-center gap-x-4 gap-y-2 md:gap-8 tech-label text-xs md:text-sm text-neutral-500">
+              <Link to="/projets" className="whitespace-nowrap hover:text-neutral-950 transition">Projets</Link>
+              <Link to="/competences" className="whitespace-nowrap hover:text-neutral-950 transition">Compétences</Link>
+              <Link to="/a-propos" className="whitespace-nowrap hover:text-neutral-950 transition">À propos</Link>
+              <Link to="/contact" className="whitespace-nowrap hover:text-neutral-950 transition">Contact</Link>
             </nav>
 
             {/* BOUTON CV UNIQUE EN HAUT (Masqué sur tout petit écran, visible via le footer) */}
             <a 
-              href="./CV.pdf"
+              href="/CV.pdf"
               download
               className="hidden sm:flex items-center gap-2 text-[9px] font-black uppercase tracking-[0.2em] bg-neutral-950 text-white px-4 py-2 rounded-sm border border-neutral-950 hover:bg-transparent hover:text-neutral-950 transition-all duration-300 cursor-pointer"
             >
@@ -153,6 +155,7 @@ export default function App() {
           <Route path="/projets" element={<Projects />} />
           <Route path="/projets/:projectSlug" element={<ProjectDetail />} />
           <Route path="/competences" element={<Skills />} />
+          <Route path="/a-propos" element={<Space />} />
           <Route path="/space" element={<Space />} />
           <Route path="/contact" element={<Contact />} />
         </Routes>
@@ -181,11 +184,11 @@ export default function App() {
           {/* Le bouton de téléchargement prend une place complète sur mobile pour rester accessible */}
           <div className="col-span-2 md:col-span-1 flex md:justify-end">
             <a 
-              href="./CV.pdf"
+              href="/CV.pdf"
               download
               className="flex items-center justify-center gap-2 text-[9px] font-black uppercase tracking-[0.2em] bg-neutral-950 text-white px-4 py-2.5 rounded-sm border border-neutral-950 hover:bg-transparent hover:text-neutral-950 transition-all duration-300 cursor-pointer w-full md:w-auto"
             >
-              <span>TELECHARGER MON CV</span>
+              <span>TÉLÉCHARGER MON CV</span>
               <span>↓</span>
             </a>
           </div>

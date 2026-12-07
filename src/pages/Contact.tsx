@@ -1,13 +1,38 @@
-import { Mail, Phone, FileText, Send } from "lucide-react";
+import { useState } from "react";
+import type { FormEvent } from "react";
+import { Mail, Phone, FileText, Send, CheckCircle2 } from "lucide-react";
+
+const FORMSPREE_URL = "https://formspree.io/f/mwvzrggy";
 
 export default function Contact() {
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+
+  // Envoi du formulaire en arrière-plan : le visiteur reste sur le site
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    setStatus("sending");
+    try {
+      const response = await fetch(FORMSPREE_URL, {
+        method: "POST",
+        body: new FormData(form),
+        headers: { Accept: "application/json" },
+      });
+      if (!response.ok) throw new Error("Formspree error");
+      form.reset();
+      setStatus("sent");
+    } catch {
+      setStatus("error");
+    }
+  }
+
   return (
     <div className="md:col-span-12 md:row-span-4 grid grid-cols-1 md:grid-cols-12 gap-4 h-full">
       {/* Colonne infos */}
       <div className="md:col-span-4 panel-border p-8 flex flex-col justify-between gap-8 bg-white/70">
         <div className="space-y-6">
           <span className="tech-label text-neutral-400">me contacter</span>
-          <h2 className="text-3xl font-black uppercase tracking-tighter text-neutral-950">Rencontrons <br /> nous.</h2>
+          <h2 className="text-3xl font-black uppercase tracking-tighter text-neutral-950">Rencontrons-<br />nous.</h2>
         </div>
         
         <div className="space-y-4 text-xs font-bold uppercase tracking-widest text-neutral-600">
@@ -25,8 +50,9 @@ export default function Contact() {
 
       {/* Colonne Formulaire reliée à ton Formspree */}
       <form 
-        action="https://formspree.io/f/mwvzrggy" 
+        action={FORMSPREE_URL}
         method="POST" 
+        onSubmit={handleSubmit}
         className="md:col-span-8 panel-border p-8 flex flex-col justify-between gap-6 bg-white/70"
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full">
@@ -62,8 +88,23 @@ export default function Contact() {
           />
         </div>
 
-        <button type="submit" className="w-full bg-neutral-950 text-white p-4 text-[10px] font-black uppercase tracking-[0.3em] flex items-center justify-center gap-2 hover:bg-neutral-800 transition cursor-pointer rounded-sm">
-          Envoyer <Send size={12} />
+        {status === "sent" && (
+          <p role="status" className="flex items-center gap-2 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 p-3 rounded-sm">
+            <CheckCircle2 size={14} /> Merci, votre message a bien été envoyé. Je vous réponds rapidement.
+          </p>
+        )}
+        {status === "error" && (
+          <p role="alert" className="text-xs font-semibold text-red-700 bg-red-50 border border-red-200 p-3 rounded-sm">
+            L'envoi n'a pas fonctionné. Réessayez ou écrivez-moi directement à montelgabriel@yahoo.com.
+          </p>
+        )}
+
+        <button
+          type="submit"
+          disabled={status === "sending"}
+          className="w-full bg-neutral-950 text-white p-4 text-[10px] font-black uppercase tracking-[0.3em] flex items-center justify-center gap-2 hover:bg-neutral-800 transition cursor-pointer rounded-sm disabled:opacity-60 disabled:cursor-wait"
+        >
+          {status === "sending" ? "Envoi en cours…" : <>Envoyer <Send size={12} /></>}
         </button>
       </form>
     </div>
